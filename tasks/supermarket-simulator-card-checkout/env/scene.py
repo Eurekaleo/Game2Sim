@@ -1,0 +1,54 @@
+"""Original tabletop checkout. The jaw and key positions are dynamic joints."""
+from env.layout import KEYS, MASS, ROWS, DROP_X
+
+
+def xml(xy, dt=.002):
+    out = [f"""<mujoco model="two receipts">
+      <option timestep="{dt}" cone="elliptic" impratio="10" integrator="implicitfast"/>
+      <visual><global offwidth="1280" offheight="720"/>
+        <quality shadowsize="2048" offsamples="2"/>
+        <map znear=".005" zfar="4"/>
+        <headlight ambient=".32 .32 .32" diffuse=".36 .36 .36" specular=".12 .12 .12"/>
+      </visual>
+      <default>
+        <geom type="box" solref=".005 1" friction=".8 .005 .0001"/>
+        <default class="paint"><geom contype="0" conaffinity="0" mass="0"/></default>
+      </default>
+      <worldbody>
+        <light pos="-.3 -.35 .9" dir=".3 .25 -1" directional="true" diffuse=".7 .69 .64"/>
+        <camera name="cashier" pos="0 -.344 .52" xyaxes="1 0 0 0 .83 .558" fovy="45"/>
+        <geom name="counter" pos="0 0 -.019" size=".46 .32 .019" rgba=".68 .72 .71 1"/>
+        <geom pos="0 .103 .003" size=".045 .044 .003" rgba=".07 .17 .20 1"/>
+        <geom pos="0 -.1 .005" size=".068 .086 .005" rgba=".08 .12 .16 1"/>
+        <body name="carriage" gravcomp="1">
+          <joint name="x" type="slide" axis="1 0 0" range="-.2 .2"/>
+          <joint name="y" type="slide" axis="0 1 0" range="-.2 .2"/>
+          <joint name="z" type="slide" axis="0 0 1" range=".017 .167"/>
+          <geom name="palm" type="cylinder" size=".0375 .056" pos="0 0 .081"
+                mass=".97" rgba=".13 .19 .24 1"/>
+          <camera name="wrist" pos="0 -.071 .07" xyaxes="1 0 0 0 .745 .667" fovy="70"/>"""]
+    for name, sign in (("left", -1), ("right", 1)):
+        out.append(f"""<body name="{name}" gravcomp="1">
+              <joint name="{name}" type="slide" axis="{sign} 0 0" range=".0001 .025" damping="2"/>
+              <geom name="{name}" pos="{sign * .004} 0 .002" size=".004 .011 .023" mass=".05"
+                    friction="1.2 .005 .0001" solref=".004 1" priority="1" rgba=".16 .22 .25 1"/>
+            </body>""")
+    out.append("</body>")
+    for i, (x, y) in enumerate(xy):
+        out.append(f"""<body name="box{i}" pos="{x} {y} .024"><freejoint/>
+          <geom name="box{i}" size=".018 .019 .024" mass="{MASS[i]}"
+                rgba="{'.08 .62 .53' if i < 3 else '.98 .52 .18'} 1"/>
+        </body>""")
+    for key, (x, y) in KEYS.items():
+        color = {"OK": ".07 .64 .43", "C": ".95 .32 .20"}.get(key, ".81 .86 .90")
+        out.append(f"""<body name="key{key}" pos="{x} {y} .019" gravcomp="1">
+          <joint name="key{key}" type="slide" axis="0 0 -1" stiffness="600" damping="6" range="0 .006"/>
+          <geom name="key{key}" size=".016 .016 .003" mass=".02" rgba="{color} 1"/>
+        </body>""")
+    out.append("""</worldbody>
+      <equality><joint joint1="left" joint2="right" solref=".004 1"/></equality>
+      <actuator>""")
+    for axis in ("x", "y", "z", "left", "right"):
+        kp, kv, force = (12000, 220, 45) if axis in ("x", "y", "z") else (9000, 37, 20)
+        out.append(f'<position joint="{axis}" kp="{kp}" kv="{kv}" forcerange="{-force} {force}"/>')
+    return "".join(out) + "</actuator></mujoco>"
