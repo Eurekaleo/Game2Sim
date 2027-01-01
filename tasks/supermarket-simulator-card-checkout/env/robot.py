@@ -14,6 +14,16 @@ from env.scene import xml
 ROOT = Path(__file__).resolve().parents[1]
 
 
+class Controls:
+    """Public policy API. The task runner keeps simulation objects on its side."""
+    def __init__(self, robot):
+        self.screen = robot.screen
+        self.picture = robot.picture
+        self.joints = lambda: robot.data.qpos[:5].tolist()
+        self.wait = robot.wait
+        self.move = lambda x, y, z, gap: robot.move(x, y, z, gap)
+
+
 class Checkout:
     def __init__(self, seed, off=(), dt=.002):
         self.xy, prices = layout(seed)
@@ -23,7 +33,7 @@ class Checkout:
         self.dt = dt
         d.qpos[:5] = d.ctrl[:] = (*HOME, HOME[3])
         mj.mj_forward(m, d)
-        self.start = {"joints": d.qpos.round(3).tolist(), "prices": prices}
+        self.start = {"joints": d.qpos.round(3).tolist(), "prices": prices, "layout_version": 1}
         self.pads = {m.geom(k).id for k in ("left", "right")}
         self.top = m.geom("counter").id
         self.boxes = [m.geom(f"box{i}").id for i in range(6)]
@@ -49,7 +59,7 @@ class Checkout:
             x, y, z = d.geom_xpos[geom]
             held = self.pads <= near and z > .033 and self.top not in near
             if self.grips[i].step(dt, held) == "began":
-                game.happen("lift", item=i, height_mm=round(z * 1000, 1))
+                game.happen("lift", item=i, height_mm=round(float(z) * 1000, 1))
             reading = (held and abs(x - READER[0]) <= .025 and
                        abs(y - READER[1]) <= .025 and .055 <= z <= .095)
             if self.scans[i].step(dt, reading) == "began":
@@ -78,6 +88,8 @@ class Checkout:
         import gzip
         folder = ROOT / "recordings"
         folder.mkdir(exist_ok=True)
+        if self.frames[-1]["t"] == round(self.game.seconds, 5):
+            self.frames.pop()
         self.record()
         with gzip.open(folder / (name + ".json.gz"), "wt", encoding="utf8", compresslevel=3) as f:
             json.dump(dict(start=self.start, dt=self.dt, frames=self.frames, events=self.game.events,

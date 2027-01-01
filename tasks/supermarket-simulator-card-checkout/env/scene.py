@@ -1,5 +1,6 @@
 """Original tabletop checkout. The jaw and key positions are dynamic joints."""
-from env.layout import KEYS, MASS, ROWS, DROP_X
+from env.layout import KEYS, MASS
+from env.paint import carton, housing, terminal, workstation
 
 
 def xml(xy, dt=.002):
@@ -8,16 +9,17 @@ def xml(xy, dt=.002):
       <visual><global offwidth="1280" offheight="720"/>
         <quality shadowsize="2048" offsamples="2"/>
         <map znear=".005" zfar="4"/>
-        <headlight ambient=".32 .32 .32" diffuse=".36 .36 .36" specular=".12 .12 .12"/>
+        <headlight ambient=".35 .35 .35" diffuse=".28 .28 .28" specular=".12 .12 .12"/>
       </visual>
       <default>
         <geom type="box" solref=".005 1" friction=".8 .005 .0001"/>
         <default class="paint"><geom contype="0" conaffinity="0" mass="0"/></default>
       </default>
       <worldbody>
-        <light pos="-.3 -.35 .9" dir=".3 .25 -1" directional="true" diffuse=".7 .69 .64"/>
+        <light pos="-.3 -.35 .9" dir=".3 .25 -1" directional="true" diffuse=".49 .48 .44"/>
         <camera name="cashier" pos="0 -.344 .52" xyaxes="1 0 0 0 .83 .558" fovy="45"/>
-        <geom name="counter" pos="0 0 -.019" size=".46 .32 .019" rgba=".68 .72 .71 1"/>
+        <geom name="counter" pos="0 0 -.019" size=".65 .65 .019" rgba=".38 .47 .49 1"/>
+        {workstation()}
         <geom pos="0 .103 .003" size=".045 .044 .003" rgba=".07 .17 .20 1"/>
         <geom pos="0 -.1 .005" size=".068 .086 .005" rgba=".08 .12 .16 1"/>
         <body name="carriage" gravcomp="1">
@@ -26,7 +28,8 @@ def xml(xy, dt=.002):
           <joint name="z" type="slide" axis="0 0 1" range=".017 .167"/>
           <geom name="palm" type="cylinder" size=".0375 .056" pos="0 0 .081"
                 mass=".97" rgba=".13 .19 .24 1"/>
-          <camera name="wrist" pos="0 -.071 .07" xyaxes="1 0 0 0 .745 .667" fovy="70"/>"""]
+          {housing()}
+          <camera name="wrist" pos="0 -.064 .026" xyaxes="1 0 0 0 .72 .694" fovy="76"/>"""]
     for name, sign in (("left", -1), ("right", 1)):
         out.append(f"""<body name="{name}" gravcomp="1">
               <joint name="{name}" type="slide" axis="{sign} 0 0" range=".0001 .025" damping="2"/>
@@ -38,12 +41,14 @@ def xml(xy, dt=.002):
         out.append(f"""<body name="box{i}" pos="{x} {y} .024"><freejoint/>
           <geom name="box{i}" size=".018 .019 .024" mass="{MASS[i]}"
                 rgba="{'.08 .62 .53' if i < 3 else '.98 .52 .18'} 1"/>
+          {carton(i)}
         </body>""")
     for key, (x, y) in KEYS.items():
         color = {"OK": ".07 .64 .43", "C": ".95 .32 .20"}.get(key, ".81 .86 .90")
         out.append(f"""<body name="key{key}" pos="{x} {y} .019" gravcomp="1">
           <joint name="key{key}" type="slide" axis="0 0 -1" stiffness="600" damping="6" range="0 .006"/>
           <geom name="key{key}" size=".016 .016 .003" mass=".02" rgba="{color} 1"/>
+          {terminal(key)}
         </body>""")
     out.append("""</worldbody>
       <equality><joint joint1="left" joint2="right" solref=".004 1"/></equality>
