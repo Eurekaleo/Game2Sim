@@ -81,3 +81,26 @@ class Rules(unittest.TestCase):
     def test_unknown_rule(self):
         with self.assertRaises(ValueError):
             Game(("clock",))
+
+    def test_fifth_meal_must_arrive_before_the_deadline(self):
+        for elapsed, allowed in ((LIMIT - .002, True), (LIMIT, False), (LIMIT + .002, False)):
+            with self.subTest(elapsed=elapsed):
+                game = Game()
+                for i in range(GOAL - 1):
+                    deliver(game, i)
+                game.tick(elapsed)
+                deliver(game, GOAL - 1)
+                self.assertEqual(game.completed, allowed)
+                self.assertEqual(game.timed_out, not allowed)
+                self.assertEqual(game.score, GOAL if allowed else GOAL - 1)
+                last = "batch_complete" if allowed else "service_clock_expired"
+                self.assertEqual(game.events[-1]["event"], last)
+
+    def test_late_first_meal_does_not_extend_episode(self):
+        game = Game()
+        game.tick(CAP - 1)
+        deliver(game, 0)
+        game.tick(1)
+        self.assertEqual(game.score, 1)
+        self.assertTrue(game.timed_out)
+        self.assertEqual(game.events[-1]["event"], "benchmark_timeout")

@@ -16,7 +16,7 @@ def main():
     cell = Cell(Game(), layout(50), .002)
     model = camera_model(cell.xml)
     data = mj.MjData(model)
-    with mj.Renderer(model, 800, 1200) as camera:
+    with mj.Renderer(model, 768, 1024) as camera:
         for name in ("kitchen", "wrist"):
             if name == "wrist":
                 cell.prepare(0)

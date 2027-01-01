@@ -32,6 +32,7 @@ class Cell:
         self.step = 0
         self.frames = []
         self.renderer = None
+        self.wrist = None
         self.action = "reset"
         mj.mj_step(m, d, nstep=round(.3 / dt))
         self.pose = mj.MjData(m)
@@ -56,6 +57,8 @@ class Cell:
 
     def close(self, plan, seed):
         import gzip
+        if self.wrist:
+            self.wrist.close()
         if self.renderer:
             self.renderer.close()
         self._record()
@@ -148,14 +151,17 @@ class Cell:
         self.move("gripper", (px, py, .095))
 
     def observe(self):
-        """Read the cell camera, jaw encoders and public order display."""
+        """Read both movie cameras at the same pose, encoders and order display."""
         from env.finish import camera_model, show_frame
         if self.renderer is None:
             self.visual = camera_model(self.xml)
             self.picture = mj.MjData(self.visual)
             self.renderer = mj.Renderer(self.visual, height=480, width=640, max_geom=2000)
+            self.wrist = mj.Renderer(self.visual, height=210, width=280)
         show_frame(self.visual, self.picture, self.d.qpos, self.game.strokes)
         self.renderer.update_scene(self.picture, camera="kitchen")
-        return {"rgb": self.renderer.render(), "gantries": self.d.qpos[-8:].copy(),
+        self.wrist.update_scene(self.picture, camera="wrist")
+        return {"rgb": self.renderer.render(), "wrist_rgb": self.wrist.render(),
+                "gantries": self.d.qpos[-8:].copy(),
                 "served": self.game.score, "clock": self.game.remaining,
                 "goal": GOAL}

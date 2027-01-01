@@ -10,7 +10,7 @@ def pair(xy):
 def model_xml(scene, dt):
     world = [
         '<light pos="0.3 -0.4 0.85" dir="-0.3 0.5 -1" diffuse=".60 .62 .64" castshadow="false"/>',
-        '<camera name="kitchen" pos="0 -0.40 .90" xyaxes="1 0 0 0 .914 .407" fovy="42"/>',
+        '<camera name="kitchen" pos="0 -0.40 .90" xyaxes="1 0 0 0 .914 .407" fovy="44"/>',
         '<geom type="box" size=".306 .257 .022" pos="0 0 -.038" rgba=".13 .21 .27 1"/>',
         '<geom type="box" size=".301 .004 .001" pos="0 .001 -.015" rgba=".88 .74 .44 1"/>',
         '<geom type="plane" size=".9 .9 .1" pos="0 0 -.37" rgba=".065 .105 .145 1"/>',
