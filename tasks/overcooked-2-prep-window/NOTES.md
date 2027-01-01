@@ -47,6 +47,12 @@ python render.py lose
 
 To regenerate the development measurements, call `python diagnostics.py`. The earlier round-plate pilot is a historical record. Its physics configuration is superseded. The 160-layout scan can be repeated from the repository root with `python skills/game2sim/scripts/scan_layouts.py tasks/overcooked-2-prep-window --seeds 200-359`.
 
+## Local replay
+
+After integrating the scene requirements in upstream 7728da4, eight pilot replays on seeds 0 and 1 matched the earlier scene. Code bfb0817 then generated the entire 68-row table. A separate checkout of 72be415 in a clean Python 3.12 environment installed only the two declared packages and their dependencies. Four shares of 17 trials reproduced all numbers and event traces on the same Windows machine. The no-op policy reached the 120 s guard at zero score. Seed 0 completed in 25.522 s when the shortcut was replayed with only the cut requirement disabled. The archive check matched 18,593 samples across the 20 winning recordings.
+
+The seed 0 movies were rendered from those trial logs and sampled at 24 points each for inspection. Remaining limitations include a stylized rigid food proxy, manually selected reflectance, and no physical displacement caused by decorative kitchen props. Geometry at the grasp surfaces is common to the camera and the simulation except for the small edge bevels and the drawn marks.
+
 ## Open
 
 This is a local proposal. Its human contributor must review the source interpretation, clock calibration, simplified mechanism and release terms. The reviewer should judge whether the cumulative delivered-meals goal captures this time-pressure question. Independent reproduction in another operating system and a gameplay comparison remain open.
