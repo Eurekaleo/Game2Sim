@@ -30,10 +30,11 @@ def dollars(cents):
     return f"${cents // 100}.{cents % 100:02d}"
 
 
-def compose(plan, seed, f, events, main, wrist):
+def compose(plan, seed, f, events, main, wrist, station):
     im = Image.new("RGB", (1280, 720), INK)
     im.paste(Image.fromarray(main[:, 166:1114]), (0, 0))
-    im.paste(Image.fromarray(wrist), (966, 63))
+    im.paste(Image.fromarray(wrist), (966, 39))
+    im.paste(Image.fromarray(station), (966, 244))
     draw = ImageDraw.Draw(im)
 
     def label(x, y, s, n=20, fill=PAPER, anchor="lt"):
@@ -42,30 +43,30 @@ def compose(plan, seed, f, events, main, wrist):
     draw.rounded_rectangle((22, 22, 324, 89), 10, fill=INK)
     label(39, 34, "CHECKOUT   /   " + plan.upper(), 22, MINT if plan == "win" else AMBER)
     label(39, 62, f"Seed {seed}      1x      {f['t']:05.2f} s", 17)
-    label(968, 25, "WRIST CAMERA", 19, MINT)
-    label(1260, 25, "20 Hz", 17, "#b7cbd0", "rt")
-    draw.line((968, 290, 1258, 290), "#42616b", 2)
+    label(968, 12, "WRIST CAMERA", 17, MINT)
+    label(1260, 12, "20 Hz", 17, "#b7cbd0", "rt")
+    label(968, 217, "FULL STATION", 17, MINT)
     paid = sum(e["event"] == "paid" for e in events)
     status = next((e for e in reversed(events) if e["event"] in ("paid", "amount_rejected", "scan", "press")), {})
     error = status.get("event") == "amount_rejected"
     approved = status.get("event") == "paid" and f["t"] - status["t"] < 1.25
     customer = status["customer"] if approved else f["customer"]
-    label(968, 252, f"CUSTOMER    {customer} / 2", 21)
+    label(968, 424, f"Customer  {customer} / 2", 18)
+    label(1258, 424, f"Paid  {paid} / 2", 18, MINT, "rt")
+    draw.line((968, 455, 1258, 455), "#42616b", 2)
     due = status["cents"] if approved else f["due"]
     value = status["entered"] if approved or error else f["entry"]
     for y, name, text, color in [
-            (317, "Receipt", dollars(due), PAPER),
-            (371, "Keyed in", dollars(int(value)) if value else "--", AMBER if error else MINT),
-            (425, "Sales", dollars(f["revenue"]), PAPER),
-            (479, "Store Points", f"{f['score']} / 10", PAPER)]:
-        label(968, y, name, 20, "#bbced2")
-        label(1258, y - 4, text, 27, color, "rt")
-    draw.line((968, 527, 1258, 527), "#42616b", 2)
-    label(968, 552, f"Paid baskets    {paid} / 2", 21)
+            (475, "Receipt", dollars(due), PAPER),
+            (512, "Keyed in", dollars(int(value)) if value else "--", AMBER if error else MINT),
+            (549, "Sales", dollars(f["revenue"]), PAPER),
+            (586, "Store Points", f"{f['score']} / 10", PAPER)]:
+        label(968, y, name, 19, "#bbced2")
+        label(1258, y - 3, text, 24, color, "rt")
     msg = ("AMOUNT REJECTED" if error else "PAYMENT ACCEPTED" if approved else
            f["action"].upper())
-    draw.rounded_rectangle((966, 615, 1261, 679), 9, fill=AMBER if error else MINT)
-    label(1113, 647, msg, 22, INK, "mm")
+    draw.rounded_rectangle((966, 630, 1261, 694), 9, fill=AMBER if error else MINT)
+    label(1113, 662, msg, 22, INK, "mm")
     return np.asarray(im)
 
 
@@ -94,8 +95,10 @@ def render(plan, seed, preview=False):
                 mj.mj_forward(m, d)
                 main.update_scene(d, camera="cashier")
                 wrist.update_scene(d, camera="wrist")
+                tool = wrist.render()
+                wrist.update_scene(d, camera="station")
                 frame = compose(plan, seed, f, record["events"][:f["events"]],
-                                main.render(), wrist.render())
+                                main.render(), tool, wrist.render())
                 writer.send(frame.tobytes())
             if not preview:
                 for _ in range(30):  # hold final evidence for 1.5 s

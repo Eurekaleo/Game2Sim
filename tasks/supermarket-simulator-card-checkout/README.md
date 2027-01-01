@@ -49,7 +49,7 @@ For CPU differences, `--replay --endings` reports numerical changes while checki
 | Winning plan, new seeds | `win` | 8/8 | 0 | 44.33 | 10 | 100 |
 <!-- /results -->
 
-- Videos: [Correct receipt](media/win-0.mp4) and [carried balance](media/lose-0.mp4). Both show seed 0 at real speed, including the wrist camera and Store Points.
+- Videos: [Correct receipt](media/win-0.mp4) and [carried balance](media/lose-0.mp4). Both show seed 0 at real speed with a cashier view, wrist camera, full moving station and Store Points.
 - [One full winning recording per declared seed](media/runs/) · [trial table](results/trials.csv) · [event traces](results/traces/). Run `python tasks/supermarket-simulator-card-checkout/audit.py` to compare the included dataset without installing the simulator.
 - These are local simulation results. No original-game runs, physical hardware tests or independent reviews have been completed. The original game's behavior is based on published sources. Side racks, floor, rear display and trim are just scenery. Pricing, stocking and queue management are outside the task.
 

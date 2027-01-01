@@ -6,7 +6,7 @@
 | skins/oak.png | Varnished wood diffuse map | Dimitrios Savva and Rico Cilliers | [Wood Table 001](https://polyhaven.com/a/wood_table_001), [1K file](https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/wood_table_001/wood_table_001_diff_1k.png) | [CC0](https://polyhaven.com/license) | Renamed only |
 | skins/a.png, skins/b.png, skins/c.png, skins/d.png, skins/e.png, skins/f.png | Original miniature carton labels | Task contributors with Codex | [Label generator](skins/generate.py) | Apache-2.0 | Drawn from simple shapes with Pillow's default font |
 | skins/steel.png, skins/rubber.png | Brushed metal and conveyor rubber | Task contributors with Codex | [Surface generator](skins/finishes.py) | Apache-2.0 | Procedural noise |
-| media/ | Two silent 720p videos and 16 full winning recordings | Task contributors with Codex | MuJoCo output and [renderer](render.py) | Apache-2.0 | Camera inset, scoreboard and final hold |
+| media/ | Two silent 720p videos, one station still and 16 full winning recordings | Task contributors with Codex | MuJoCo output and [renderer](render.py) | Apache-2.0 | Camera insets, scoreboard and final hold. The PNG shows the station camera after transferring item 0 on seed 102 |
 | results/ | Seed scan, trial table and event traces | Task contributors with Codex | Game2Sim runner on this task | Apache-2.0 | None |
 | env/detect.py, tests/test_detect.py | Event helpers and tests | Game2Sim contributors | Repository task template | Apache-2.0 | None |
 
