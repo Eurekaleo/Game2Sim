@@ -1,7 +1,9 @@
 """Regenerate disjoint calibration and timestep comparisons from this directory."""
 import csv
+import sys
 from pathlib import Path
-from env.trial import run
+from env.trial import Actions, Game, layout, run
+from policies import plans
 
 
 def calibration():
@@ -29,6 +31,38 @@ def sensitivity():
                                  trial["source_score"], trial["seconds"], trial["notes"]])
 
 
-if __name__ == "__main__":
+def batch_probe(seed, size, off):
+    from env.cell import Cell, Finished
+
+    game = Game(("service_clock",) if off else ())
+    cell = Cell(game, layout(seed), .002)
+    try:
+        plans.serve(Actions(cell), size)
+        cell.wait(120)
+    except Finished:
+        pass
+    finally:
+        cell.close(f"batch-{size}", seed)
+    return [seed, size, int(off), game.first, game.seconds,
+            round(game.seconds - game.first, 3), game.score, game.events[-1]["event"]]
+
+
+def batches():
+    from concurrent.futures import ProcessPoolExecutor
+
+    with ProcessPoolExecutor(max_workers=4) as pool:
+        jobs = [pool.submit(batch_probe, seed, size, off)
+                for seed in range(806, 809) for size in range(1, 6) for off in (False, True)]
+        rows = [job.result() for job in jobs]
+    with Path("results/batches.csv").open("w", encoding="utf-8", newline="") as file:
+        writer = csv.writer(file, lineterminator="\n")
+        writer.writerow(["seed", "batch", "clock_off", "first_meal_s", "finish_s",
+                         "service_elapsed_s", "meals", "last_event"])
+        writer.writerows(rows)
+
+
+if __name__ == "__main__" and sys.argv[1:] == ["--batches"]:
+    batches()
+elif __name__ == "__main__":
     calibration()
     sensitivity()

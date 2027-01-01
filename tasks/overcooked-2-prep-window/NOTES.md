@@ -49,10 +49,14 @@ To regenerate the development measurements, call `python diagnostics.py`. The ea
 
 ## Local replay
 
-After integrating the scene requirements in upstream 7728da4, eight pilot replays on seeds 0 and 1 matched the earlier scene. Code bfb0817 then generated the entire 68-row table. A separate checkout of 72be415 in a clean Python 3.12 environment installed only the two declared packages and their dependencies. Four shares of 17 trials reproduced all numbers and event traces on the same Windows machine. The no-op policy reached the 120 s guard at zero score. Seed 0 completed in 25.522 s when the shortcut was replayed with only the cut requirement disabled. The archive check matched 18,593 samples across the 20 winning recordings.
+Code a48b03c generated the 68-row trial table in 4829937. A fresh clone at 4829937 used a separate Python 3.12 environment with the two declared packages and their dependencies. Four shares of 17 trials reproduced all numbers and event traces on the same Windows machine. The no-op policy reached the 120 s guard at zero score. The archive check validated first delivery and timeout classification in 68 traces, plus 18,593 samples across 20 winning recordings.
+
+An earlier 42° overview clipped the top of the press shaft by about 3.4 pixels at 720p. On seed 806 the revised 44° overview kept all 39 moving robot geometry bounds inside the frame across 790 samples of the serial schedule. The framing test checks image boundaries only. Some objects may still hide each other. The model receives both the overhead view and the same wrist camera that appears in the video inset.
+
+An exploratory [batch-size sweep](results/batches.csv) on seeds 806–808 varied the repeated batch size from one to five with the service clock enabled and disabled. Run `python diagnostics.py --batches` in this folder to repeat the 30 comparisons. Sizes one and two timed out on all three seeds. Sizes three, four and five each completed all three. The untimed totals for a given layout were equal across all sizes. Preparing more portions before first service shifts work outside the service window. It does not raise throughput. This small sweep does not establish a universal minimum batch size.
 
 The seed 0 movies were rendered from those trial logs and sampled at 24 points each for inspection. Remaining limitations include a stylized rigid food proxy, manually selected reflectance, and no physical displacement caused by decorative kitchen props. Geometry at the grasp surfaces is common to the camera and the simulation except for the small edge bevels and the drawn marks.
 
 ## Open
 
-This is a local proposal. Its human contributor must review the source interpretation, clock calibration, simplified mechanism and release terms. The reviewer should judge whether the cumulative delivered-meals goal captures this time-pressure question. Independent reproduction in another operating system and a gameplay comparison remain open.
+[Proposal #41](https://github.com/primorLee/Game2Sim/issues/41) is public. Human verification of the source interpretation, clock calibration, simplified mechanism and release terms is pending. The reviewer should judge whether the cumulative delivered-meals goal captures this time-pressure question. Independent reproduction on another operating system and a gameplay comparison remain open.

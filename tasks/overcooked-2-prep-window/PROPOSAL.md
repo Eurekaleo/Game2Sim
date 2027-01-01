@@ -27,6 +27,8 @@ Unlike [the two-robot cooking proposal](https://github.com/primorLee/Game2Sim/is
 3. Attempt uncut service. Disable only the cut requirement to confirm the shortcut can physically finish.
 4. Run all four standard conditions on the same 16 seeds, plus seeded layout scans and timestep checks.
 
+In an [exploratory sweep](results/batches.csv), preparing three at a time was sufficient on all three extra seeds, 806–808. Five is a reference strategy. Larger batches delay first service and leave fewer operations inside the timed window. Total untimed throughput on a given layout stayed constant.
+
 All scene geometry, footage and traces come from this task, intended for Apache-2.0 distribution. The textures are three [Poly Haven CC0 maps](https://polyhaven.com/license). No game files are needed. See the [overview](media/kitchen.png) and the [wrist camera at the first cutting station](media/wrist.png).
 
 ## Team

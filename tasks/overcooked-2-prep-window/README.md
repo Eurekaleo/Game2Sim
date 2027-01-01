@@ -48,6 +48,8 @@ Use `--try my_plan` with the runner for a custom policy. From the task directory
 | Winning plan, new seeds | `win` | 4/4 | 0 | 46.52 | 5 | 100 |
 <!-- /results -->
 
+The winning plan delays the start of service. The same amount of work takes the same total time on a given layout when the service clock is off. A [separate sweep](results/batches.csv) found that preparing three portions before first service was also sufficient on seeds 806–808. Preparing all five is one feasible schedule.
+
 - Videos: [Win](media/win-0.mp4) and [loss](media/lose-0.mp4) on seed 0 at 1×. The last frame holds for 1.5 s. [Winning recordings](logs/) are included for every seed.
 - Evidence covers local simulation. Game rules come from published player accounts. Neither plan was tested in the commercial game, on hardware or with a learned model. No claim of equal difficulty.
 - The checker and replay are local. Independent review and GitHub CI are pending.
