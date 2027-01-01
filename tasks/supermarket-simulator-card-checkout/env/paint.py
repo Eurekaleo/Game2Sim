@@ -25,20 +25,16 @@ def terminal(key):
                    for (x, y), segment in zip(parts, "abcdefg") if segment in glyphs[key])
 
 
-def carton(i):
-    result = stripe(0, 0, .0241, .029, .032, MILK)
-    result += stripe(0, .010, .02435, .024, .006, INK)
+def carton():
+    result = stripe(0, 0, -.0241, .029, .032, MILK)
+    result += stripe(0, .010, -.02435, .024, .006, INK)
     for k in (0, 2, 3, 5, 8, 10, 11, 13, 14, 16):
-        result += stripe((k - 8)*.0014, -.0055, .02434, .00085, .011, INK)
-    for side in (-1, 1):
-        result += stripe(0, .0191*side, .001, .028, .00025, MILK, .021)
-        result += stripe(0, .0193*side, .005, .022, .0002, INK, .004)
-        result += stripe(0, .0193*side, -.002, .014, .0002, INK, .002)
+        result += stripe((k - 8)*.0014, -.0055, -.02434, .00085, .011, INK)
     return result
 
 
 def workstation():
-    result = stripe(0, 0, .0002, .408, .412, ".115 .17 .21")
+    result = '<geom class="paint" material="rubber" pos="0 0 .0002" size=".204 .206 .00015"/>'
     for sign, color in [(1, AQUA), (-1, MANGO)]:
         result += stripe(-.149, sign*.095, .00045, .095, .18, ".225 .292 .32")
         result += stripe(-.192, sign*.095, .00075, .005, .18, color)

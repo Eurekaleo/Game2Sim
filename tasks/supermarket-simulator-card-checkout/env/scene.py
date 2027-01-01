@@ -1,24 +1,30 @@
 """Original tabletop checkout. The jaw and key positions are dynamic joints."""
 from env.layout import KEYS, MASS
 from env.paint import carton, housing, terminal, workstation
+from env.shop import ASSETS, fixtures, materials
+from xml.sax.saxutils import quoteattr
 
 
 def xml(xy, dt=.002):
     out = [f"""<mujoco model="two receipts">
+      <compiler texturedir={quoteattr(ASSETS.as_posix())}/>
+      <asset>{materials()}</asset>
       <option timestep="{dt}" cone="elliptic" impratio="10" integrator="implicitfast"/>
       <visual><global offwidth="1280" offheight="720"/>
         <quality shadowsize="2048" offsamples="2"/>
         <map znear=".005" zfar="4"/>
-        <headlight ambient=".35 .35 .35" diffuse=".28 .28 .28" specular=".12 .12 .12"/>
+        <headlight ambient=".24 .24 .26" diffuse=".17 .17 .17" specular=".14 .14 .14"/>
       </visual>
       <default>
         <geom type="box" solref=".005 1" friction=".8 .005 .0001"/>
         <default class="paint"><geom contype="0" conaffinity="0" mass="0"/></default>
       </default>
       <worldbody>
-        <light pos="-.3 -.35 .9" dir=".3 .25 -1" directional="true" diffuse=".49 .48 .44"/>
-        <camera name="cashier" pos="0 -.344 .52" xyaxes="1 0 0 0 .83 .558" fovy="45"/>
-        <geom name="counter" pos="0 0 -.019" size=".65 .65 .019" rgba=".38 .47 .49 1"/>
+        <light pos="-.3 -.35 .9" dir=".3 .25 -1" directional="true" diffuse=".56 .53 .47"/>
+        <light pos=".34 .24 .55" dir="-.4 -.44 -1" diffuse=".31 .35 .40" castshadow="false"/>
+        <camera name="cashier" pos="0 -.344 .52" xyaxes="1 0 0 0 .83 .558" fovy="48"/>
+        <geom name="counter" pos="0 0 -.019" size=".377 .337 .019" material="oak"/>
+        {fixtures()}
         {workstation()}
         <geom pos="0 .103 .003" size=".045 .044 .003" rgba=".07 .17 .20 1"/>
         <geom pos="0 -.1 .005" size=".068 .086 .005" rgba=".08 .12 .16 1"/>
@@ -40,8 +46,8 @@ def xml(xy, dt=.002):
     for i, (x, y) in enumerate(xy):
         out.append(f"""<body name="box{i}" pos="{x} {y} .024"><freejoint/>
           <geom name="box{i}" size=".018 .019 .024" mass="{MASS[i]}"
-                rgba="{'.08 .62 .53' if i < 3 else '.98 .52 .18'} 1"/>
-          {carton(i)}
+                material="{'abcdef'[i]}"/>
+          {carton()}
         </body>""")
     for key, (x, y) in KEYS.items():
         color = {"OK": ".07 .64 .43", "C": ".95 .32 .20"}.get(key, ".81 .86 .90")
