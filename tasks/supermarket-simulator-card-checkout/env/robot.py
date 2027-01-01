@@ -144,7 +144,7 @@ class Checkout:
                                                     "missing_goods", "scan", "press")), ""))
 
     def picture(self, camera="cashier"):
-        if camera not in ("cashier", "wrist"):
+        if camera not in ("cashier", "wrist", "station"):
             raise ValueError("Unknown camera")
         with mj.Renderer(self.model, 360, 640) as view:
             view.update_scene(self.data, camera=camera)

@@ -2,6 +2,7 @@
 from env.layout import KEYS, MASS
 from env.paint import carton, housing, terminal, workstation
 from env.shop import ASSETS, fixtures, materials
+from env.gantry import bridge, frame, sled, column
 from xml.sax.saxutils import quoteattr
 
 
@@ -22,19 +23,28 @@ def xml(xy, dt=.002):
       <worldbody>
         <light pos="-.3 -.35 .9" dir=".3 .25 -1" directional="true" diffuse=".56 .53 .47"/>
         <light pos=".34 .24 .55" dir="-.4 -.44 -1" diffuse=".31 .35 .40" castshadow="false"/>
-        <camera name="cashier" pos="0 -.344 .52" xyaxes="1 0 0 0 .83 .558" fovy="48"/>
+        <light pos=".3 -.34 1" dir="-.18 .45 -.6" diffuse=".26 .25 .23" specular=".08 .08 .08" castshadow="false"/>
+        <camera name="cashier" pos="0 -.39 .41" xyaxes="1 0 0 0 .73 .685" fovy="50"/>
+        <camera name="station" pos=".575 -.98 .72" xyaxes=".86 .5 0 -.20 .344 .92" fovy="42"/>
+        {frame()}
         <geom name="counter" pos="0 0 -.019" size=".377 .337 .019" material="oak"/>
         {fixtures()}
         {workstation()}
         <geom pos="0 .103 .003" size=".045 .044 .003" rgba=".07 .17 .20 1"/>
         <geom pos="0 -.1 .005" size=".068 .086 .005" rgba=".08 .12 .16 1"/>
-        <body name="carriage" gravcomp="1">
+        <body name="bridge" gravcomp="1">
           <joint name="x" type="slide" axis="1 0 0" range="-.2 .2"/>
+          <inertial pos="0 0 .49" mass=".52" diaginertia=".015 .001 .015"/>
+          {bridge()}
+          <body name="sled" gravcomp="1">
           <joint name="y" type="slide" axis="0 1 0" range="-.2 .2"/>
+          <inertial pos="0 0 .50" mass=".28" diaginertia=".001 .001 .001"/>
+          {sled()}
+          <body name="carriage" gravcomp="1">
           <joint name="z" type="slide" axis="0 0 1" range=".017 .167"/>
           <geom name="palm" type="cylinder" size=".0375 .056" pos="0 0 .081"
                 mass=".97" rgba=".13 .19 .24 1"/>
-          {housing()}
+          {housing()}{column()}
           <camera name="wrist" pos="0 -.064 .026" xyaxes="1 0 0 0 .72 .694" fovy="76"/>"""]
     for name, sign in (("left", -1), ("right", 1)):
         out.append(f"""<body name="{name}" gravcomp="1">
@@ -42,7 +52,7 @@ def xml(xy, dt=.002):
               <geom name="{name}" pos="{sign * .004} 0 .002" size=".004 .011 .023" mass=".05"
                     friction="1.2 .005 .0001" solref=".004 1" priority="1" rgba=".16 .22 .25 1"/>
             </body>""")
-    out.append("</body>")
+    out.append("</body></body></body>")
     for i, (x, y) in enumerate(xy):
         out.append(f"""<body name="box{i}" pos="{x} {y} .024"><freejoint/>
           <geom name="box{i}" size=".018 .019 .024" mass="{MASS[i]}"

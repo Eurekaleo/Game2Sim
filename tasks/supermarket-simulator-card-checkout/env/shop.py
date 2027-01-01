@@ -86,8 +86,37 @@ def fixtures():
         out.append(geom(.017+j*.008, .263, .079, (.0015, .001, .010), white))
     # Recessed counter support and floor beyond the sales desk.
     out.append(geom(0, 0, -.155, (.359, .326, .13), charcoal))
+    # Back wall with a window, stocked shelves and shelf-edge price strips.
+    out.append(geom(-1.12, 0, .43, (.02, 1.24, .74), ".47 .57 .56"))
+    out.append(geom(0, .98, .43, (1.2, .02, .74), ".29 .46 .44"))
+    out.append(geom(0, .951, .70, (1.2, .01, .039), steel))
+    out.append(geom(-1.09, .163, .45, (.02, .63, .32), white))
+    for y in (-.467, -.047, .373, .793):
+        out.append(geom(-1.06, y, .45, (.016, .012, .33), charcoal))
+    out.append(geom(-1.06, .163, .115, (.042, .65, .022), "oak"))
+    for col in (-.82, -.39, .04, .47, .90):
+        out.append(geom(col, .891, .139, (.013, .055, .43), charcoal))
+    for k in range(4):
+        level = -.12 + .166*k
+        out.append(geom(.04, .882, level, (.86, .076, .012), "oak"))
+        out.append(geom(.04, .802, level, (.86, .006, .012), white))
+        for j in range(24):
+            x = -.782 + j*.071
+            if j % 6 == 0:
+                out.append(geom(x, .794, level, (.032, .004, .010), ".99 .61 .13"))
+            if (3*j+k) % 11 == 0:
+                continue
+            if k % 2:
+                out.append(geom(x, .872, level+.062, (.029, .036, .050),
+                                "abcdef"[(j//4+k) % 6]))
+            else:
+                out.append(geom(x, .86, level+.054, (.029, .042), steel, "cylinder"))
+                out.append(geom(x, .86, level+.054, (.0293, .038),
+                                [".82 .21 .09", ".95 .73 .27", ".2 .5 .34"][j//3 % 3], "cylinder"))
+    for y in (-.31, .5):
+        out.append(geom(0, y, 1.03, (.45, .088, .021), white))
     for i in range(-5, 6):
-        for j in range(-3, 6):
+        for j in range(-5, 6):
             tone = ".49 .54 .52" if (i+j) % 2 else ".76 .77 .69"
             out.append(geom(i*.21, j*.21, -.299, (.104, .104, .01), tone))
     return "".join(out)

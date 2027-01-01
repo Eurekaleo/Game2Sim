@@ -6,7 +6,7 @@ One robot scans and packs six cartons for two card customers in Supermarket Simu
 
 - [Proposal #36](https://github.com/primorLee/Game2Sim/issues/36) · `supermarket-simulator-card-checkout` · contact @Eurekaleo.
 - **Understanding mechanisms.** The open receipt resets at a sale. The till's cumulative revenue does not. The catalog's broader time pressure setting is outside this slice.
-- **Eight scored milestones.** Six first scans and two sales. Each win uses grasping, lifting, carrying, placing and pressing. The [rules and sources](RULES.md) separate Store Points from the additional progress score.
+- **Eight scored milestones.** Six first scans and two sales. Three distinct actions are required in every win. Grasping includes the lift, placing requires stable release, and pressing requires actual key travel. The [rules and sources](RULES.md) separate Store Points from the additional progress score.
 - **Intervention.** Only the basis for the second entry changes. A rejected entry can be corrected, but both scripts make one attempt per customer. The shortcut knows the correct price and passes over the reader's sensing volume.
 
 ## Environment
@@ -17,7 +17,7 @@ Layout v1 varies pickup positions and prices. Seeds 0–15 are declared, 100–1
 
 **Add a policy.** Define `def my_plan(robot):` in [plans.py](policies/plans.py). Call these tools and return when finished. Use `--try my_plan` to leave the reported table alone.
 
-- `robot.picture("cashier")` or `robot.picture("wrist")` gives a 640 × 360 RGB image with OpenGL. `robot.screen()` gives the open receipt, booked sales in cents, digits, last terminal message, points, paid count and end flag. `robot.joints()` returns x, y, z and both jaw positions in metres.
+- `robot.picture("cashier")`, `robot.picture("wrist")` and `robot.picture("station")` give 640 × 360 RGB images with OpenGL. [Full station view](media/station.png). `robot.screen()` gives the open receipt, booked sales in cents, digits, last terminal message, points, paid count and end flag. `robot.joints()` returns x, y, z and both jaw positions in metres.
 - `robot.move(x, y, z, gap)` targets the pad reference and full jaw opening in metres. X and Y range from −0.2 to 0.2, Z from 0.017 to 0.167, opening from 0.0002 to 0.050. Positive y points away. A blocking call interpolates setpoints at 500 Hz. `robot.wait(seconds)` advances physics for up to 120 s. Thinking time is paused. No action returns a hidden success flag.
 - The scripted references have privileged reset coordinates. Only the bypass also reads the hidden item prices. Other plans, including `nothing`, receive the public controls. Policies run in the same Python process. This observation contract assumes cooperative code and provides no sandbox. No learned model was evaluated.
 
