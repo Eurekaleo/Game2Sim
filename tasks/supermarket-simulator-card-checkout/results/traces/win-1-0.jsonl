@@ -1,5 +1,5 @@
 {"t": 1.918, "event": "lift", "score": 0, "customer": 1, "revenue": 0, "item": 0, "height_mm": 37.2}
-{"t": 2.952, "event": "scan", "score": 0, "customer": 1, "revenue": 0, "item": 0, "cents": 136, "subtotal": 136}
+{"t": 2.95, "event": "scan", "score": 0, "customer": 1, "revenue": 0, "item": 0, "cents": 136, "subtotal": 136}
 {"t": 4.63, "event": "pack", "score": 0, "customer": 1, "revenue": 0, "item": 0}
 {"t": 7.606, "event": "lift", "score": 0, "customer": 1, "revenue": 0, "item": 1, "height_mm": 37.1}
 {"t": 8.622, "event": "scan", "score": 0, "customer": 1, "revenue": 0, "item": 1, "cents": 106, "subtotal": 242}

@@ -2,7 +2,7 @@
 {"t": 2.826, "event": "scan", "score": 0, "customer": 1, "revenue": 0, "item": 0, "cents": 137, "subtotal": 137}
 {"t": 4.498, "event": "pack", "score": 0, "customer": 1, "revenue": 0, "item": 0}
 {"t": 7.484, "event": "lift", "score": 0, "customer": 1, "revenue": 0, "item": 1, "height_mm": 37.1}
-{"t": 8.51, "event": "scan", "score": 0, "customer": 1, "revenue": 0, "item": 1, "cents": 113, "subtotal": 250}
+{"t": 8.508, "event": "scan", "score": 0, "customer": 1, "revenue": 0, "item": 1, "cents": 113, "subtotal": 250}
 {"t": 10.14, "event": "pack", "score": 0, "customer": 1, "revenue": 0, "item": 1}
 {"t": 12.988, "event": "lift", "score": 0, "customer": 1, "revenue": 0, "item": 2, "height_mm": 37.1}
 {"t": 13.944, "event": "scan", "score": 0, "customer": 1, "revenue": 0, "item": 2, "cents": 123, "subtotal": 373}

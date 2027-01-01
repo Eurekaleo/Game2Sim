@@ -1,5 +1,5 @@
 {"t": 1.88, "event": "lift", "score": 0, "customer": 1, "revenue": 0, "item": 0, "height_mm": 37.2}
-{"t": 2.872, "event": "scan", "score": 0, "customer": 1, "revenue": 0, "item": 0, "cents": 133, "subtotal": 133}
+{"t": 2.87, "event": "scan", "score": 0, "customer": 1, "revenue": 0, "item": 0, "cents": 133, "subtotal": 133}
 {"t": 4.546, "event": "pack", "score": 0, "customer": 1, "revenue": 0, "item": 0}
 {"t": 7.472, "event": "lift", "score": 0, "customer": 1, "revenue": 0, "item": 1, "height_mm": 37.1}
 {"t": 8.442, "event": "scan", "score": 0, "customer": 1, "revenue": 0, "item": 1, "cents": 118, "subtotal": 251}
@@ -13,7 +13,7 @@
 {"t": 20.03, "event": "press", "score": 0, "customer": 1, "revenue": 0, "key": "OK", "entry": "398"}
 {"t": 20.03, "event": "paid", "score": 5, "customer": 1, "revenue": 398, "cents": 398, "entered": "398"}
 {"t": 22.774, "event": "lift", "score": 5, "customer": 2, "revenue": 398, "item": 3, "height_mm": 37.1}
-{"t": 23.868, "event": "scan", "score": 5, "customer": 2, "revenue": 398, "item": 3, "cents": 132, "subtotal": 132}
+{"t": 23.866, "event": "scan", "score": 5, "customer": 2, "revenue": 398, "item": 3, "cents": 132, "subtotal": 132}
 {"t": 25.784, "event": "pack", "score": 5, "customer": 2, "revenue": 398, "item": 3}
 {"t": 28.654, "event": "lift", "score": 5, "customer": 2, "revenue": 398, "item": 4, "height_mm": 37.1}
 {"t": 29.95, "event": "scan", "score": 5, "customer": 2, "revenue": 398, "item": 4, "cents": 114, "subtotal": 246}
