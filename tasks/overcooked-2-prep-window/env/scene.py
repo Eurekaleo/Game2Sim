@@ -10,7 +10,7 @@ def pair(xy):
 def model_xml(scene, dt):
     world = [
         '<light pos="0.3 -0.4 0.85" dir="-0.3 0.5 -1" diffuse=".60 .62 .64" castshadow="false"/>',
-        '<camera name="kitchen" pos="0 -0.26 .82" xyaxes="1 0 0 0 .95 .31" fovy="43"/>',
+        '<camera name="kitchen" pos="0 -0.40 .90" xyaxes="1 0 0 0 .914 .407" fovy="42"/>',
         '<geom type="box" size=".306 .257 .022" pos="0 0 -.038" rgba=".13 .21 .27 1"/>',
         '<geom type="box" size=".301 .004 .001" pos="0 .001 -.015" rgba=".88 .74 .44 1"/>',
         '<geom type="plane" size=".9 .9 .1" pos="0 0 -.37" rgba=".065 .105 .145 1"/>',
@@ -60,7 +60,7 @@ def model_xml(scene, dt):
             ]
         else:
             world += [
-                '<camera name="wrist" pos="0 -.082 .079" xyaxes="1 0 0 0 .73 .68" fovy="62"/>',
+                '<camera name="wrist" pos="0 -.116 .086" xyaxes="1 0 0 0 .732 .681" fovy="61"/>',
                 '<geom name="palm" type="box" pos="0 0 .047" size=".047 .020 .018" mass=".76" rgba=".88 .46 .08 1"/>',
             ]
             for pad, sign in (("left", -1), ("right", 1)):
@@ -86,9 +86,3 @@ def model_xml(scene, dt):
         <equality><joint joint1="left" joint2="right" solref=".005 1"/></equality>
         <actuator>{''.join(actuators)}</actuator>
       </mujoco>"""
-
-
-def indicate_cuts(model, strokes):
-    """Show the same preparation state in the policy camera and in a replay."""
-    for i, count in enumerate(strokes):
-        model.geom(f"food{i}").rgba[:3] = (.90, .28 + .12 * count, .13 + .085 * count)

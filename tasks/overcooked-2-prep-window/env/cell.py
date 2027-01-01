@@ -8,7 +8,7 @@ import mujoco as mj
 
 from env.detect import Portion
 from env.rules import GOAL, STROKES
-from env.scene import model_xml, indicate_cuts
+from env.scene import model_xml
 
 
 class Finished(Exception):
@@ -149,10 +149,13 @@ class Cell:
 
     def observe(self):
         """Read the cell camera, jaw encoders and public order display."""
+        from env.finish import camera_model, show_frame
         if self.renderer is None:
-            self.renderer = mj.Renderer(self.m, height=480, width=640)
-        indicate_cuts(self.m, self.game.strokes)
-        self.renderer.update_scene(self.d, camera="kitchen")
+            self.visual = camera_model(self.xml)
+            self.picture = mj.MjData(self.visual)
+            self.renderer = mj.Renderer(self.visual, height=480, width=640, max_geom=2000)
+        show_frame(self.visual, self.picture, self.d.qpos, self.game.strokes)
+        self.renderer.update_scene(self.picture, camera="kitchen")
         return {"rgb": self.renderer.render(), "gantries": self.d.qpos[-8:].copy(),
                 "served": self.game.score, "clock": self.game.remaining,
                 "goal": GOAL}

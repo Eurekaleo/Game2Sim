@@ -29,16 +29,17 @@ These are simulated proxies informed by the [igus DLE-RG-0001 specification](htt
 
 - The first version ran the vertical shaft through the horizontal beam. The self-contact limited the initial 210 mm X stroke to less than 0.5 mm. The revised beam is offset 30 mm from the shaft, with a sled spanning the gap. Self-collisions remain enabled.
 - The [round-plate pilot](results/pilots-round-plate.csv) lost two clock-free trials, seeds 52 and 55. At 37.5 s on seed 52 the fourth released portion jittered on a single cylinder contact and later drifted more than 12 mm. Square plates provide a box contact manifold. The detector thresholds were kept fixed. Both failed seeds now finish. The regression test replays seed 52.
-- The scene remains intentionally schematic. The change in food color and the video overlay indicate rule state. Neither moves a rigid body.
+- The first pass used plain geometry. The current cameras show a textured countertop, rounded plates, a press and gripper with separate guide rails, salmon portions, condiment bowls and utensils. Cuts appear as transverse grooves after actual contact. They do not fracture the rigid body. The patterned dishes and food have a 3 mm edge radius in the camera model and square collision bounds. Condiments, chopsticks, lighting and cabinets are visual details outside the operational stroke. The [overview](media/kitchen.png) and [wrist view](media/wrist.png) await review in the proposal.
 
 ## Reproduction details
 
-The runner reports one row per condition and seed. Each trial writes its own complete gzip JSON recording in the ignored `recordings/` directory. The 16 winning logs are also included under `logs/`. The XML recreates the model. Each frame contains timestamps, joint coordinates and velocities, control targets, bodies, quaternions, camera transforms, contact geom pairs, grasped portion indices, readiness, score, service time and action. The frame's event count indexes the event stream. The final frame is recorded on exit. Raw simulation durations exclude the video hold.
+The runner reports one row per condition and seed. Each trial writes its own complete gzip JSON recording in the ignored `recordings/` directory. The 16 declared winning logs and four further wins on seeds 500–503 are also included under `logs/`. The XML recreates the model. Each frame contains timestamps, joint coordinates and velocities, control targets, bodies, quaternions, camera transforms, contact geom pairs, grasped portion indices, readiness, score, service time and action. The frame's event count indexes the event stream. The final frame is recorded on exit. Raw simulation durations exclude the video hold.
 
 From this task folder, use the following to regenerate both silent movies from the logs.
 
 ```sh
 python -m pip install Pillow==13.0.0 imageio-ffmpeg==0.8.2
+python corner.py
 python ../../skills/game2sim/scripts/run_trials.py . --replay --seeds 0 --only win,lose
 python render.py win
 python render.py lose

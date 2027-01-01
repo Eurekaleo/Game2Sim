@@ -8,8 +8,8 @@ import imageio_ffmpeg as ff
 import mujoco as mj
 from PIL import Image, ImageDraw, ImageFont
 
-from env.scene import indicate_cuts
-from env.rules import GOAL, LIMIT, STROKES
+from env.finish import camera_model, show_frame
+from env.rules import GOAL, STROKES
 
 
 def typeface(size):
@@ -25,7 +25,7 @@ def movie(plan, seed, seconds=None):
     record = Path("recordings") / f"{plan}-{seed}-normal-2ms.json.gz"
     with gzip.open(record, "rt", encoding="utf-8") as f:
         log = json.load(f)
-    model = mj.MjModel.from_xml_string(log["xml"])
+    model = camera_model(log["xml"])
     data = mj.MjData(model)
     small, medium, large = map(typeface, (18, 23, 36))
     path = Path("media") / (f"{plan}-{seed}.mp4" if seconds is None else "test.mp4")
@@ -39,9 +39,7 @@ def movie(plan, seed, seconds=None):
             for frame in log["frames"]:
                 if seconds and frame["t"] >= seconds:
                     break
-                data.qpos[:] = frame["joints"]
-                mj.mj_forward(model, data)
-                indicate_cuts(model, frame["cut"])
+                show_frame(model, data, frame["joints"], frame["cut"])
                 wide.update_scene(data, camera="kitchen")
                 hand.update_scene(data, camera="wrist")
                 picture = Image.new("RGB", (1280, 720), ink)
