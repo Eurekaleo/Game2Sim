@@ -1,0 +1,11 @@
+plan,off,dt_ms,seed,score,end_s,event
+win,,1,50,5,46.966,batch_complete
+lose,,1,50,4,39.692,service_clock_expired
+lose,service_clock,1,50,5,46.966,batch_complete
+shortcut,,1,50,0,5.43,uncut_delivery
+shortcut,require_cut,1,50,5,26.987,batch_complete
+win,,2,50,5,46.99,batch_complete
+lose,,2,50,4,39.694,service_clock_expired
+lose,service_clock,2,50,5,46.99,batch_complete
+shortcut,,2,50,0,5.43,uncut_delivery
+shortcut,require_cut,2,50,5,27.006,batch_complete
