@@ -1,0 +1,27 @@
+{"t": 1.66, "event": "stroke", "score": 0, "item": 0, "count": 1}
+{"t": 2.474, "event": "stroke", "score": 0, "item": 0, "count": 2}
+{"t": 3.284, "event": "stroke", "score": 0, "item": 0, "count": 3}
+{"t": 7.568, "event": "lift", "score": 0, "item": 0, "height_m": 0.0592}
+{"t": 9.57, "event": "served", "score": 1, "item": 0, "plate": 0}
+{"t": 9.57, "event": "first_meal", "score": 1, "service_s": null}
+{"t": 11.664, "event": "stroke", "score": 1, "item": 1, "count": 1}
+{"t": 12.478, "event": "stroke", "score": 1, "item": 1, "count": 2}
+{"t": 13.288, "event": "stroke", "score": 1, "item": 1, "count": 3}
+{"t": 16.848, "event": "lift", "score": 1, "item": 1, "height_m": 0.0592}
+{"t": 18.764, "event": "served", "score": 2, "item": 1, "plate": 1}
+{"t": 20.892, "event": "stroke", "score": 2, "item": 2, "count": 1}
+{"t": 21.706, "event": "stroke", "score": 2, "item": 2, "count": 2}
+{"t": 22.516, "event": "stroke", "score": 2, "item": 2, "count": 3}
+{"t": 25.936, "event": "lift", "score": 2, "item": 2, "height_m": 0.0592}
+{"t": 27.832, "event": "served", "score": 3, "item": 2, "plate": 2}
+{"t": 29.94, "event": "stroke", "score": 3, "item": 3, "count": 1}
+{"t": 30.754, "event": "stroke", "score": 3, "item": 3, "count": 2}
+{"t": 31.564, "event": "stroke", "score": 3, "item": 3, "count": 3}
+{"t": 35.006, "event": "lift", "score": 3, "item": 3, "height_m": 0.0592}
+{"t": 36.942, "event": "served", "score": 4, "item": 3, "plate": 3}
+{"t": 39.064, "event": "stroke", "score": 4, "item": 4, "count": 1}
+{"t": 39.878, "event": "stroke", "score": 4, "item": 4, "count": 2}
+{"t": 40.688, "event": "stroke", "score": 4, "item": 4, "count": 3}
+{"t": 44.146, "event": "lift", "score": 4, "item": 4, "height_m": 0.0592}
+{"t": 46.09, "event": "served", "score": 5, "item": 4, "plate": 4}
+{"t": 46.09, "event": "batch_complete", "score": 5}
