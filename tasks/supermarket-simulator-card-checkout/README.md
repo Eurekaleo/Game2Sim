@@ -1,6 +1,6 @@
 # Two receipts at one checkout
 
-One robot scans and packs six cartons for two card customers in Supermarket Simulator. It must settle each sale by pressing the amount in cents on a physical terminal. Entering cumulative turnover works for the first customer and overcharges the second, even when the robot handles every carton correctly.
+One robot scans and packs six cartons for two card customers in Supermarket Simulator. It must settle each sale by pressing the amount in cents on a physical terminal. Entering cumulative turnover works for the first customer. The terminal rejects the second charge because it includes the first sale again.
 
 ## Task
 
@@ -19,7 +19,7 @@ Layout v1 varies pickup positions and prices. Seeds 0–15 are declared, 100–1
 
 - `robot.picture("cashier")` or `robot.picture("wrist")` gives a 640 × 360 RGB image with OpenGL. `robot.screen()` gives the open receipt, booked sales in cents, digits, last terminal message, points, paid count and end flag. `robot.joints()` returns x, y, z and both jaw positions in metres.
 - `robot.move(x, y, z, gap)` targets the pad reference and full jaw opening in metres. X and Y range from −0.2 to 0.2, Z from 0.017 to 0.167, opening from 0.0002 to 0.050. Positive y points away. A blocking call interpolates setpoints at 500 Hz. `robot.wait(seconds)` advances physics for up to 120 s. Thinking time is paused. No action returns a hidden success flag.
-- The scripted references have privileged reset coordinates. Only the bypass also reads the hidden item prices. Other plans, including `nothing`, receive the public controls. No learned model was evaluated.
+- The scripted references have privileged reset coordinates. Only the bypass also reads the hidden item prices. Other plans, including `nothing`, receive the public controls. Policies run in the same Python process. This observation contract assumes cooperative code and provides no sandbox. No learned model was evaluated.
 
 ## Run it
 
@@ -35,7 +35,7 @@ python tasks/supermarket-simulator-card-checkout/audit.py --all
 python skills/game2sim/scripts/check_task.py tasks/supermarket-simulator-card-checkout --strict
 ```
 
-For CPU differences, `--replay --endings` reports numerical changes while checking outcomes. The [layout scan](results/layouts.csv) is reproducible with `python skills/game2sim/scripts/scan_layouts.py tasks/supermarket-simulator-card-checkout --seeds 200-359`.
+For CPU differences, `--replay --endings` reports numerical changes while checking outcomes. The optional `audit.py --all` requires exact event and time agreement, even if endings match. Report any differences and run `audit.py` without arguments to check the archived runs independently. The [layout scan](results/layouts.csv) is reproducible with `python skills/game2sim/scripts/scan_layouts.py tasks/supermarket-simulator-card-checkout --seeds 200-359`.
 
 ## Results
 

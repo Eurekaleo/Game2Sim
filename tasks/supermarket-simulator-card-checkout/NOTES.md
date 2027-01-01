@@ -25,7 +25,7 @@ Axis force limits of 45 N, slide gains, key stiffness, damping and pad shape are
 - The first plain scene ran the four conditions on 16 seeds. After adding the surface details and camera changes, all conditions were run again. Compare the submitted table with the included recordings using [audit.py](audit.py).
 - On development seed 102, halving the physics step to 1 ms preserved outcomes in all four conditions and in the positive shortcut control. The high route completes only with the scan requirement off. It still earns no scan credit.
 - On seed 105, a 60 s idle test checks that contact settling stays below 0.1 mm. A full idle policy times out without a sale.
-- The first visual pass obscured the fingers. The wrist camera now sits lower. Both films use the simulated cameras, a 1× time base, a drawn HUD and a 1.5 s final hold.
+- The first visual pass obscured the fingers. The wrist camera now sits lower. Both films use the simulated cameras, a 1× time base, a drawn HUD and a 1.5 s final hold. The [cashier camera preview](https://github.com/primorLee/Game2Sim/issues/36#issuecomment-8276786843) shows the furnished station with the reader and the two color groups. The dataset and both films were rebuilt with these materials.
 
 ## Open
 
